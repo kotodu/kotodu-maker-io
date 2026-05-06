@@ -1,0 +1,136 @@
+/// @ 1.0.0
+// ことづっぽい投稿ができます
+
+// 単語部分
+let choices_word = [
+    "おふおふのおふとん"
+    "おふとんおいしい"
+    "ぬくもり"
+    "疲れたね"
+    "ねむいね"
+    "もぐ"
+    "起きたい"
+    "寝る気ない"
+    "生きる"
+    "おふとん離陸"
+    "起きたら朝"
+    "起きたら夜"
+    "にゅ"
+    "ぬ"
+    "ぬーん"
+    "えらすぎ"
+    "偉業"
+    "すごい"
+    "えらい"
+    "えらすぎる"
+    "眠れない"
+    "あいあむねむい"
+    "首痛い"
+    "頭痛"
+    "お金欲しい"
+    "ｧ‐"
+    "ｧ"
+    "ｳﾞ"
+    "ﾇ"
+    "おふとん"
+    "おふとんだいすき"
+    "つかれた"
+    "起きてる"
+    "斜め"
+    "起きかけ"
+    "おふとんくさい"
+    "さむい"
+    "たのしい"
+    "やる気ぬーん"
+    "寝たい"
+    "こんぷらのてんぷら"
+    "仕事したくない"
+    "映え"
+    "着陸したくない"
+    "離陸できない"
+    "散策"
+    "お昼寝"
+    "肩こり"
+    "しごとおわり"
+    "もうこんな時間"
+    "ﾎﾆｮ"
+    "ｳﾆｮ"
+    "うにょ"
+    "つらい"
+    "虚無"
+    "空虚"
+    "充実"
+    "目が息してない"
+    "眼精疲労"
+    "運動不足"
+    "何も考えたくない"
+    "月曜が近いよ"
+]
+
+// 絵文字部分
+let choices_emoji = [
+    "🥴"
+    "😭"
+    "😔"
+    "✌️"
+    "🙏"
+    "🙄"
+    "🫠"
+    ":blob_teapot:"
+    ":blobcattea:"
+    ":blobcatnomwatermelon:"
+    ":polarbear_fire:"
+    ":polarbear:"
+    ":notlikemiya:"
+    ":ablobblewobble:"
+    ":ablobaww:"
+    ":pudding_verified_misskey:"
+    ":murakamisan_tutinoko_crawling:"
+    ":murakamisan_tutinoko_happy:"
+    ":ablobdundundun:"
+    ":ablobhype:"
+    ":ablob_spinfast:"
+    ":ablobwobroll:"
+    ":blobdance2:"
+    ":blob_dance3:"
+    ":blob_dance4:"
+    ":blobhyperbounce:"
+    ":blob_hyper_nod:"
+    ":blobtoofast:"
+    ":blobcozynap:"
+    ":bolb:"
+    ":nombread:"
+    ":woozy_cute:"
+    ":exploding_woozy:"
+    ":petthex:"
+    ":hamburger_petthex:"
+]
+
+let chosen_word = choices_word[Math:rnd(0,choices_word.len - 1)]
+let chosen_emoji = choices_emoji[Math:rnd(0,choices_emoji.len - 1)]
+
+// 結果のテキスト
+let result = `
+#misskey{chosen_word}部
+
+{chosen_word}{chosen_emoji}
+#kotodu_maker_io
+`
+
+// UIを表示
+Ui:render([
+    Ui:C:container({
+        align: 'center'
+        children: [
+            Ui:C:mfm({ text: result })
+            Ui:C:postFormButton({
+                text: "投稿する"
+                rounded: true
+                primary: true
+                form: {
+                    text: `{result}{Str:lf}{THIS_URL}`
+                }
+            })
+        ]
+    })
+])
